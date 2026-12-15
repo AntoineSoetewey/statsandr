@@ -1,0 +1,124 @@
+---
+title: 'Paper: ''Comparison of prehospital management of selected emergencies between a paramedical team and a physician-led team: a retrospective study in Belgium'''
+author: Antoine Soetewey
+date: '2026-11-26'
+slug: paper-comparison-of-prehospital-management-of-selected-emergencies-between-a-paramedical-team-and-a-physician-led-team-a-retrospective-study-in-belgium
+categories: []
+tags:
+  - Research
+  - Statistics
+meta_img: blog/paper-comparison-of-prehospital-management-of-selected-emergencies-between-a-paramedical-team-and-a-physician-led-team-a-retrospective-study-in-belgium/index_files/figure-html/interventions-1.png
+description: New publication in the Revue Médicale de Liège comparing paramedical and physician-led emergency teams across 2,325 prehospital interventions in Belgium
+output:
+  blogdown::html_page:
+    toc: true
+    toc_depth: 6
+# draft: true
+bibliography: bibliography.bib
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  fig.align = "center",
+  out.width = "100%",
+  tidy = "styler",
+  warning = FALSE,
+  message = FALSE
+)
+```
+
+```{r interventions, echo=FALSE, fig.width=8, fig.height=4.8, dpi=200, fig.alt="Bar chart of the number of interventions analyzed by type of emergency and by team. Respiratory disorders: 560 PIT and 389 SMUR. Trauma: 459 PIT and 144 SMUR. Chest pain: 163 PIT and 201 SMUR. Seizures: 170 PIT and 115 SMUR. Cardiac arrest: 25 PIT and 99 SMUR."}
+library(ggplot2)
+
+# Number of interventions analyzed, from Figure 1 of Moury et al. (2026)
+emergencies <- c("Respiratory disorders", "Trauma", "Chest pain", "Seizures", "Cardiac arrest")
+dat <- data.frame(
+  emergency = factor(rep(emergencies, times = 2), levels = rev(emergencies)),
+  team = factor(rep(c("PIT", "SMUR"), each = 5), levels = c("SMUR", "PIT")),
+  n = c(560, 459, 163, 170, 25, 389, 144, 201, 115, 99)
+)
+
+ggplot(dat, aes(x = n, y = emergency, fill = team)) +
+  geom_col(position = position_dodge(width = 0.75), width = 0.68) +
+  geom_text(aes(label = n),
+    position = position_dodge(width = 0.75),
+    hjust = -0.25, size = 3.8, color = "grey25"
+  ) +
+  scale_fill_manual(
+    values = c(PIT = "#2a78d6", SMUR = "#eb6834"),
+    breaks = c("PIT", "SMUR"),
+    labels = c("PIT (paramedical team)", "SMUR (physician-led team)")
+  ) +
+  scale_x_continuous(expand = expansion(mult = c(0, 0.08))) +
+  labs(
+    title = "Number of interventions analyzed, by type of emergency and team",
+    caption = "Data: Moury et al. (2026)",
+    x = NULL, y = NULL, fill = NULL
+  ) +
+  theme_minimal(base_size = 13) +
+  theme(
+    plot.title = element_text(face = "bold", size = 13),
+    plot.title.position = "plot",
+    plot.caption = element_text(color = "grey40"),
+    legend.position = "top",
+    legend.justification = "left",
+    panel.grid = element_blank(),
+    axis.text.x = element_blank(),
+    axis.text.y = element_text(color = "grey15")
+  )
+```
+
+I am happy to share that an article I contributed to has been published in the *Revue Médicale de Liège* [@moury2026comparison]:
+
+> **Comparaison des prises en charge d'urgences préhospitalières entre équipes paramédicalisées et médicalisées**
+>
+> *(Comparison of prehospital management of selected emergencies between a paramedical team and a physician-led team: a retrospective study in Belgium)*
+
+The article is written in French. An English abstract is available on [PubMed](https://pubmed.ncbi.nlm.nih.gov/43036968/), and the full text can be accessed from the [journal's website](https://rmlg.uliege.be/article/4252) (login required).
+
+## Background
+
+When someone calls 112 for a medical emergency in Belgium, the dispatcher can send a standard ambulance or one of two more specialized teams:
+
+- the **SMUR** (*service mobile d'urgence et de réanimation*), a physician-led team made up of a doctor and a nurse, both specialized, who are accompanied by an ambulance;
+- the **PIT** (*paramedical intervention team*), an ambulance with at least one ambulance worker and one specialized nurse on board. They work with standing orders and can contact a physician if needed.
+
+Between 2010 and 2019, the number of SMUR interventions increased by 37%. Relying more often on PITs could relieve the SMURs, but data comparing the two teams remain limited.
+
+## What this study did
+
+We conducted a retrospective cohort study based on the interventions of the PIT and SMUR teams of two hospitals, one in Charleroi and one in Brussels. Out of 6,405 missions screened, 2,325 were analyzed (1,377 PIT and 948 SMUR). They cover five types of emergencies: cardiac arrest, trauma, seizures, chest pain and acute respiratory disorders.
+
+For each type, we compared the patients' characteristics, the response times and the care provided, using tests that readers of this blog will recognize:
+
+- the [Wilcoxon-Mann-Whitney test](/blog/wilcoxon-test-in-r-how-to-compare-2-groups-under-the-non-normality-assumption/) for quantitative variables,
+- the [Chi-square](/blog/chi-square-test-of-independence-in-r/) and [Fisher's exact](/blog/fisher-s-exact-test-in-r-independence-test-for-a-small-sample/) tests for qualitative variables.
+
+## Main findings
+
+- **Response times**: no significant difference between the two teams, whatever the type of emergency.
+- **Cardiac arrest**: 64% of patients were alive on arrival at the emergency department with the PIT, against 68% with the SMUR (*p* = 0.83).
+- **Seizures**: management was broadly comparable, and no significant difference was found in the medications administered (*p* = 0.47).
+- **Trauma**: the two teams did not treat the same patients. Those treated by the PIT were older (median age of 64 against 42.5 years) and had more often fallen (69% against 49%). Road accidents (26% against 16%) and severe trauma (21% against 11%) made up a larger share of the SMUR's cases.
+- **Chest pain**: an electrocardiogram was performed less often by the PIT (63%) than by the SMUR (77%, *p* = 0.009).
+- **Respiratory disorders**: the PIT gave aerosol treatments more often (62% against 47.5%), while the SMUR intubated patients more often (6% against 1%; *p* < 0.001 for both).
+
+## How to interpret these results
+
+Two points are worth keeping in mind.
+
+First, patients were not randomly assigned to a team. The dispatcher chooses which team to send based on the presumed severity of the case, which introduces a **selection bias**. Differences in care may thus reflect differences between patients rather than between teams.
+
+Second, **the absence of a significant difference does not prove that the two teams are equivalent**. This is particularly true for cardiac arrest: only 25 patients were first treated by a PIT, and a SMUR was called as reinforcement for 15 of them.
+
+With these limitations in mind, the results suggest that the PIT is a useful resource, especially when no SMUR is available. The SMUR remains essential for complex interventions such as severe trauma. Prospective studies are needed before concluding that the two are equivalent.
+
+## Acknowledgments
+
+Many thanks to Julien Moury, Vincent Vandevelde, Isabelle Michaux, Pierre Bulpa and Frédéric Thys for the collaboration on this project.
+
+I hope this paper will, to some extent, be helpful for your research.
+
+As always, if you have any question related to the topic covered in this paper, please add it as a comment so other readers can benefit from the discussion.
+
+## References
