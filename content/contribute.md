@@ -20,6 +20,7 @@ Before submitting your article, please read the following points:
 
 1. **I only accept articles that are in line with this blog**, i.e., articles about **statistics and/or applications in R.** See examples of what I write about through my [articles](/blog/) or see the different [topics](/tags/).
 1. Even if your article is about one of these topics, it's not guaranteed that it will be published: quality of the post is the most important determining factor.
+1. **I only review complete articles** (i.e., text, code and figures). Ideas, outlines and proposals without a full draft will not be considered.
 1. To avoid any of us being penalized by Google for duplicate content, I only accept original blog posts that:
     + have not been published anywhere else in the past and
     + will never be published anywhere else in the future
