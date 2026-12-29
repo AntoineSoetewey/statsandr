@@ -149,25 +149,25 @@ ggplot(dat) +
 <pre class="r"><code>test &lt;- wilcox.test(dat$Grade ~ dat$Sex)
 test</code></pre>
 <pre><code>## 
-## 	Wilcoxon rank sum test with continuity correction
+## 	Wilcoxon rank sum exact test
 ## 
 ## data:  dat$Grade by dat$Sex
-## W = 31.5, p-value = 0.02056
+## W = 31.5, p-value = 0.01763
 ## alternative hypothesis: true location shift is not equal to 0</code></pre>
 <p>We obtain the test statistic, the <em>p</em>-value and a reminder of the hypothesis tested.<a href="#fn3" class="footnote-ref" id="fnref3"><sup>3</sup></a></p>
-<p>The <em>p</em>-value is 0.021. Therefore, at the 5% significance level, we reject the null hypothesis and we conclude that grades are significantly different between girls and boys.</p>
+<p>The <em>p</em>-value is 0.018. Therefore, at the 5% significance level, we reject the null hypothesis and we conclude that grades are significantly different between girls and boys.</p>
 <p>Given the boxplot presented above showing the grades by sex, one may see that girls seem to perform better than boys. This can be tested formally by adding the <code>alternative = "less"</code> argument to the <code>wilcox.test()</code> function:<a href="#fn4" class="footnote-ref" id="fnref4"><sup>4</sup></a></p>
 <pre class="r"><code>test &lt;- wilcox.test(dat$Grade ~ dat$Sex,
   alternative = &quot;less&quot;
 )
 test</code></pre>
 <pre><code>## 
-## 	Wilcoxon rank sum test with continuity correction
+## 	Wilcoxon rank sum exact test
 ## 
 ## data:  dat$Grade by dat$Sex
-## W = 31.5, p-value = 0.01028
+## W = 31.5, p-value = 0.008815
 ## alternative hypothesis: true location shift is less than 0</code></pre>
-<p>The <em>p</em>-value is 0.01. Therefore, at the 5% significance level, we reject the null hypothesis and we conclude that boys performed significantly worse than girls (which is equivalent than concluding that girls performed significantly better than boys).</p>
+<p>The <em>p</em>-value is 0.009. Therefore, at the 5% significance level, we reject the null hypothesis and we conclude that boys performed significantly worse than girls (which is equivalent than concluding that girls performed significantly better than boys).</p>
 </div>
 <div id="paired-samples" class="section level2">
 <h2>Paired samples</h2>
@@ -246,13 +246,13 @@ test &lt;- wilcox.test(before, after, paired = TRUE)
 
 test</code></pre>
 <pre><code>## 
-## 	Wilcoxon signed rank test with continuity correction
+## 	Wilcoxon signed rank exact test
 ## 
 ## data:  before and after
-## V = 21, p-value = 0.1692
+## V = 21, p-value = 0.1743
 ## alternative hypothesis: true location shift is not equal to 0</code></pre>
 <p>We obtain the test statistic, the <em>p</em>-value and a reminder of the hypothesis tested.</p>
-<p>The <em>p</em>-value is 0.169. Therefore, at the 5% significance level, we do not reject the null hypothesis that the grades are similar before and after the semester.</p>
+<p>The <em>p</em>-value is 0.174. Therefore, at the 5% significance level, we do not reject the null hypothesis that the grades are similar before and after the semester.</p>
 </div>
 </div>
 <div id="combination-of-plot-and-statistical-test" class="section level1">
@@ -332,6 +332,6 @@ Stevens, James P. 2013. <em>Intermediate Statistics: A Modern Approach</em>. Rou
 <li id="fn3"><p>Note that the presence of equal elements (ties) prevents an exact <em>p</em>-value calculation. This can be tackled by computing the exact or asymptotic Wilcoxon-Mann-Whitney test with adjustment for ties, using the <code>wilcox_test()</code> function from the <code>{coin}</code> package: <code>wilcox_test(dat$Grade ~ dat$Sex, distribution = exact())</code> or <code>wilcox_test(dat$Grade ~ dat$Sex)</code>. In our case, conclusions remain unchanged.<a href="#fnref3" class="footnote-back">↩︎</a></p></li>
 <li id="fn4"><p>We add <code>alternative = "less"</code> (and not <code>alternative = "greater"</code>) because we want to test that grades for boys are <strong>less</strong> than grade for girls. Using <code>"less"</code> or <code>"greater"</code> can be deducted from the reference level in the dataset.<a href="#fnref4" class="footnote-back">↩︎</a></p></li>
 <li id="fn5"><p>Note that for paired samples (when in presence of a small sample), normality must be checked on the <em>differences</em> between the two paired samples, and not individually on the two samples like it is done for independent samples.<a href="#fnref5" class="footnote-back">↩︎</a></p></li>
-<li id="fn6"><p>See these three articles for a more detailed discussion on the assumption of equal variances in Wilcoxon test: <a href="https://statistics.laerd.com/statistical-guides/mann-whitney-u-test-assumptions.php">1</a>, <a href="https://influentialpoints.com/Training/Wilcoxon-Mann-Whitney_U_test_use_and_misuse.htm">2</a> &amp; <a href="https://influentialpoints.com/Training/Wilcoxon_matched_pairs_signed_rank_test_use_and_misuse.htm">3</a>.<a href="#fnref6" class="footnote-back">↩︎</a></p></li>
+<li id="fn6"><p>See these three articles for a more detailed discussion on the assumption of equal variances in Wilcoxon test: <a href="https://statistics.laerd.com/statistical-guides/mann-whitney-u-test-assumptions.php">1</a>, <a href="https://web.archive.org/web/20261001040635/https://influentialpoints.com/Training/Wilcoxon-Mann-Whitney_U_test_use_and_misuse.htm">2</a> &amp; <a href="https://web.archive.org/web/20251123033550/https://influentialpoints.com/Training/Wilcoxon_matched_pairs_signed_rank_test_use_and_misuse.htm">3</a>.<a href="#fnref6" class="footnote-back">↩︎</a></p></li>
 </ol>
 </div>
