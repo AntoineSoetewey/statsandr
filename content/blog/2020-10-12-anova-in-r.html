@@ -99,7 +99,7 @@ dat &lt;- penguins %&gt;%
 ##                  Mean   :200.9    
 ##                  3rd Qu.:213.0    
 ##                  Max.   :231.0    
-##                  NA&#39;s   :2</code></pre>
+##                  NAs    :2</code></pre>
 <p>Flipper length varies from 172 to 231 mm, with a mean of 200.9 mm. There are respectively 152, 68 and 124 penguins of the species Adelie, Chinstrap and Gentoo.</p>
 <pre class="r"><code>library(ggplot2)
 
@@ -107,7 +107,7 @@ ggplot(dat) +
   aes(x = species, y = flipper_length_mm, color = species) +
   geom_jitter() +
   theme(legend.position = &quot;none&quot;)</code></pre>
-<p><img src="/blog/2020-10-12-anova-in-r_files/figure-html/unnamed-chunk-4-1.png" width="100%" style="display: block; margin: auto;" /></p>
+<p><img src="/blog/2020-10-12-anova-in-r_files/figure-html/unnamed-chunk-4-1.png" alt="" width="100%" style="display: block; margin: auto;" /></p>
 <p>Here, the <a href="/blog/data-types-in-r/#factor">factor</a> is the <code>species</code> variable which contains 3 modalities or groups (Adelie, Chinstrap and Gentoo).</p>
 </div>
 <div id="aim-and-hypotheses-of-anova" class="section level1">
@@ -199,7 +199,7 @@ library(car)
 qqPlot(res_aov$residuals,
   id = FALSE # id = FALSE to remove point identification
 )</code></pre>
-<p><img src="/blog/2020-10-12-anova-in-r_files/figure-html/unnamed-chunk-6-1.png" width="100%" style="display: block; margin: auto;" /></p>
+<p><img src="/blog/2020-10-12-anova-in-r_files/figure-html/unnamed-chunk-6-1.png" alt="" width="100%" style="display: block; margin: auto;" /></p>
 <p>From the histogram and QQ-plot above, we can already see that the normality assumption seems to be met. Indeed, the histogram roughly form a bell curve, indicating that the residuals follow a normal distribution. Furthermore, points in the QQ-plots roughly follow the straight line and most of them are within the confidence bands, also indicating that residuals follow approximately a normal distribution.</p>
 <p>Some researchers stop here and assume that normality is met, while others also test the assumption via a formal <a href="/blog/do-my-data-follow-a-normal-distribution-a-note-on-the-most-widely-used-distribution-and-how-to-test-for-normality-in-r/#normality-test">normality test</a>. It is your choice to test it (i) only visually, (ii) only via a normality test, or (iii) both visually AND via a normality test. Bear in mind, however, the two following points:</p>
 <ol style="list-style-type: decimal">
@@ -244,14 +244,14 @@ qqPlot(res_aov$residuals,
 boxplot(flipper_length_mm ~ species,
   data = dat
 )</code></pre>
-<p><img src="/blog/2020-10-12-anova-in-r_files/figure-html/unnamed-chunk-8-1.png" width="100%" style="display: block; margin: auto;" /></p>
+<p><img src="/blog/2020-10-12-anova-in-r_files/figure-html/unnamed-chunk-8-1.png" alt="" width="100%" style="display: block; margin: auto;" /></p>
 <pre class="r"><code># Dotplot
 library(&quot;lattice&quot;)
 
 dotplot(flipper_length_mm ~ species,
   data = dat
 )</code></pre>
-<p><img src="/blog/2020-10-12-anova-in-r_files/figure-html/unnamed-chunk-8-2.png" width="100%" style="display: block; margin: auto;" /></p>
+<p><img src="/blog/2020-10-12-anova-in-r_files/figure-html/unnamed-chunk-8-2.png" alt="" width="100%" style="display: block; margin: auto;" /></p>
 <p>Both the boxplot and the dotplot show a similar variance for the different species. In the boxplot, this can be seen by the fact that the boxes and the whiskers have a comparable size for all species.</p>
 <p>There are a couple of <a href="/blog/outliers-detection-in-r/">outliers</a> as shown by the points outside the whiskers, but this does not change the fact that the <a href="/blog/descriptive-statistics-by-hand/#dispersion">dispersion</a> is more or less the same between the different species.</p>
 <p>In the dotplot, this can be seen by the fact that points for all 3 species have more or less the same <a href="/blog/descriptive-statistics-in-r/#range">range</a>, a sign of the dispersion and thus the <a href="/blog/descriptive-statistics-by-hand/#variance">variance</a> being similar.</p>
@@ -285,7 +285,7 @@ plot(res_aov, which = 3)
 
 # 2. Normality
 plot(res_aov, which = 2)</code></pre>
-<p><img src="/blog/2020-10-12-anova-in-r_files/figure-html/unnamed-chunk-10-1.png" width="100%" style="display: block; margin: auto;" /></p>
+<p><img src="/blog/2020-10-12-anova-in-r_files/figure-html/unnamed-chunk-10-1.png" alt="" width="100%" style="display: block; margin: auto;" /></p>
 <p>Plot on the left hand side shows that there is no evident relationships between residuals and fitted values (the mean of each group), so homogeneity of variances is assumed. If homogeneity of variances was violated, the red line would not be flat (horizontal).</p>
 <p>Plot on the right hand side shows that residuals follow approximately a normal distribution, so normality is assumed. If normality was violated, points would consistently deviate from the dashed line.</p>
 </div>
@@ -295,7 +295,7 @@ plot(res_aov, which = 2)</code></pre>
 <pre class="r"><code>boxplot(flipper_length_mm ~ species,
   data = dat
 )</code></pre>
-<p><img src="/blog/2020-10-12-anova-in-r_files/figure-html/unnamed-chunk-11-1.png" width="100%" style="display: block; margin: auto;" /></p>
+<p><img src="/blog/2020-10-12-anova-in-r_files/figure-html/unnamed-chunk-11-1.png" alt="" width="100%" style="display: block; margin: auto;" /></p>
 <p>There is one outlier in the group <code>Adelie</code>, as defined by the <a href="/blog/descriptive-statistics-in-r/#interquartile-range">interquartile range</a> criterion. This point is, however, not seen as a significant outlier so we can assume that the assumption of no significant outliers is met.</p>
 </div>
 </div>
@@ -310,14 +310,14 @@ plot(res_aov, which = 2)</code></pre>
 <pre class="r"><code>boxplot(flipper_length_mm ~ species,
   data = dat
 )</code></pre>
-<p><img src="/blog/2020-10-12-anova-in-r_files/figure-html/unnamed-chunk-12-1.png" width="100%" style="display: block; margin: auto;" /></p>
+<p><img src="/blog/2020-10-12-anova-in-r_files/figure-html/unnamed-chunk-12-1.png" alt="" width="100%" style="display: block; margin: auto;" /></p>
 <p>Or with the <a href="/blog/graphics-in-r-with-ggplot2/"><code>{ggplot2}</code> package</a>:</p>
 <pre class="r"><code>library(ggplot2)
 
 ggplot(dat) +
   aes(x = species, y = flipper_length_mm) +
   geom_boxplot()</code></pre>
-<p><img src="/blog/2020-10-12-anova-in-r_files/figure-html/unnamed-chunk-13-1.png" width="100%" style="display: block; margin: auto;" /></p>
+<p><img src="/blog/2020-10-12-anova-in-r_files/figure-html/unnamed-chunk-13-1.png" alt="" width="100%" style="display: block; margin: auto;" /></p>
 <p>The boxplots above show that, at least for our sample, penguins of the species <code>Gentoo</code> seem to have the biggest flipper, and <code>Adelie</code> species the smallest flipper.</p>
 <p>Besides a boxplot for each species, it is also a good practice to compute some <a href="/blog/descriptive-statistics-in-r/"><strong>descriptive statistics</strong></a> such as the <a href="/blog/descriptive-statistics-in-r/#mean">mean</a> and <a href="/blog/descriptive-statistics-in-r/#standard-deviation-and-variance">standard deviation</a> by species.</p>
 <p>This can be done, for instance, with the <code>aggregate()</code> function:</p>
@@ -501,7 +501,7 @@ summary(post_test)</code></pre>
 <p>The results of the post-hoc test can be visualized with the <code>plot()</code> function:</p>
 <pre class="r"><code>par(mar = c(3, 8, 3, 3))
 plot(post_test)</code></pre>
-<p><img src="/blog/2020-10-12-anova-in-r_files/figure-html/unnamed-chunk-21-1.png" width="100%" style="display: block; margin: auto;" /></p>
+<p><img src="/blog/2020-10-12-anova-in-r_files/figure-html/unnamed-chunk-21-1.png" alt="" width="100%" style="display: block; margin: auto;" /></p>
 <p>We see that the confidence intervals do not cross the zero line, which indicate that all groups are significantly different.</p>
 <p>Note that the Tukey HSD test can also be done in R with the <code>TukeyHSD()</code> function:</p>
 <pre class="r"><code>TukeyHSD(res_aov)</code></pre>
@@ -518,7 +518,7 @@ plot(post_test)</code></pre>
 <p>With this code, it is the column <code>p adj</code> (also the last column) which is of interest. Notice that the conclusions are the same than above: all species are significantly different in terms of flippers length.</p>
 <p>The results can also be visualized with the <code>plot()</code> function:</p>
 <pre class="r"><code>plot(TukeyHSD(res_aov))</code></pre>
-<p><img src="/blog/2020-10-12-anova-in-r_files/figure-html/unnamed-chunk-23-1.png" width="100%" style="display: block; margin: auto;" /></p>
+<p><img src="/blog/2020-10-12-anova-in-r_files/figure-html/unnamed-chunk-23-1.png" alt="" width="100%" style="display: block; margin: auto;" /></p>
 </div>
 <div id="dunnetts-test" class="section level3">
 <h3>Dunnett’s test</h3>
@@ -566,7 +566,7 @@ summary(post_test)</code></pre>
 <p>Again, the results of the post-hoc test can be visualized with the <code>plot()</code> function:</p>
 <pre class="r"><code>par(mar = c(3, 8, 3, 3))
 plot(post_test)</code></pre>
-<p><img src="/blog/2020-10-12-anova-in-r_files/figure-html/unnamed-chunk-25-1.png" width="100%" style="display: block; margin: auto;" /></p>
+<p><img src="/blog/2020-10-12-anova-in-r_files/figure-html/unnamed-chunk-25-1.png" alt="" width="100%" style="display: block; margin: auto;" /></p>
 <p>We see that the confidence intervals do not cross the zero line, which indicate that both the species Gentoo and Chinstrap are significantly different from the reference species Adelie.</p>
 <p>Note that in R, by default, the reference category for a <a href="/blog/data-types-in-r/#factor">factor variable</a> is the first category in alphabetical order. This is the reason that, by default, the reference species is Adelie.</p>
 <p>The reference category can be changed with the <code>relevel()</code> function (or with the <a href="/blog/rstudio-addins-or-how-to-make-your-coding-life-easier/#reordering-factors"><code>{questionr}</code> addin</a>). Considering that we want Gentoo as the reference category instead of Adelie:</p>
@@ -605,7 +605,7 @@ summary(post_test)</code></pre>
 ## (Adjusted p values reported -- single-step method)</code></pre>
 <pre class="r"><code>par(mar = c(3, 8, 3, 3))
 plot(post_test)</code></pre>
-<p><img src="/blog/2020-10-12-anova-in-r_files/figure-html/unnamed-chunk-28-1.png" width="100%" style="display: block; margin: auto;" /></p>
+<p><img src="/blog/2020-10-12-anova-in-r_files/figure-html/unnamed-chunk-28-1.png" alt="" width="100%" style="display: block; margin: auto;" /></p>
 <p>From the results above we conclude that Adelie and Chinstrap species are significantly different from Gentoo species in terms of flippers length (adjusted <em>p</em>-values &lt; 1e-10).</p>
 <p>Note that even if your study does not have a reference group which you can compare to the other groups, it is still often better to do multiple comparisons determined by some research questions than to do all-pairwise tests. By reducing the number of post-hoc comparisons to what is necessary only, and no more, you maximize the statistical power.<a href="#fn8" class="footnote-ref" id="fnref8"><sup>8</sup></a></p>
 </div>
@@ -663,7 +663,7 @@ for (i in y) {
     )
   }
 }</code></pre>
-<p><img src="/blog/2020-10-12-anova-in-r_files/figure-html/unnamed-chunk-30-1.png" width="100%" style="display: block; margin: auto;" /></p>
+<p><img src="/blog/2020-10-12-anova-in-r_files/figure-html/unnamed-chunk-30-1.png" alt="" width="100%" style="display: block; margin: auto;" /></p>
 <p>And the second method is from the <code>{ggstatsplot}</code> package:</p>
 <pre class="r"><code>library(ggstatsplot)
 
@@ -679,7 +679,7 @@ ggbetweenstats(
   centrality.plotting = FALSE,
   bf.message = FALSE
 )</code></pre>
-<p><img src="/blog/2020-10-12-anova-in-r_files/figure-html/unnamed-chunk-31-1.png" width="100%" style="display: block; margin: auto;" /></p>
+<p><img src="/blog/2020-10-12-anova-in-r_files/figure-html/unnamed-chunk-31-1.png" alt="" width="100%" style="display: block; margin: auto;" /></p>
 <p>As you can see on the above plot, boxplots by species are presented together with <em>p</em>-values of the ANOVA (after <code>p =</code> in the subtitle of the plot) and <em>p</em>-values of the post-hoc tests (above each comparison).</p>
 <p>Besides the fact that these methods can be used to combine a visual representation and statistical results on the same plot, they also have the advantage that you can perform multiple ANOVA tests at once. See more information in this <a href="/blog/how-to-do-a-t-test-or-anova-for-many-variables-at-once-in-r-and-communicate-the-results-in-a-better-way/">article</a>.</p>
 </div>
@@ -709,7 +709,7 @@ Stevens, James P. 2013. <em>Intermediate Statistics: A Modern Approach</em>. Rou
 <li id="fn1"><p>Note that it is called <em>one-way</em> or <em>one-factor</em> ANOVA because the means relate to the different modalities of a single independent variable, or factor.<a href="#fnref1" class="footnote-back">↩︎</a></p></li>
 <li id="fn2"><p>Residuals (denoted <span class="math inline">\(\epsilon\)</span>) are the differences between the observed values of the dependent variable (<span class="math inline">\(y\)</span>) and the predicted values (<span class="math inline">\(\hat{y}\)</span>). In the context of ANOVA, residuals correspond to the differences between the observed values and the mean of all values for that group.<a href="#fnref2" class="footnote-back">↩︎</a></p></li>
 <li id="fn3"><p><span class="citation">Stevens (<a href="#ref-stevens2013intermediate">2013</a>)</span> wrote, in p. 57, “Numerous studies have examined the effect of violations of assumptions in ANOVA, and an excellent summary of this literature has been provided by Glass, Peckham, and Sanders (1972). Their review indicates that non normality has only a slight effect on the type I error rate, even for very skewed or kurtotic distributions. For example, the actual <span class="math inline">\(\alpha\)</span>s for some very non-normal populations were only .055 or .06: very minor deviations from the nominal level of .05. […] The basic reason is the <em>Central Limit Theorem</em>, which states that the sum of independent observations having any distribution whatsoever approaches a normal distribution as the number of observations increases. To be somewhat more specific, Bock (1975) notes,”even for distributions which depart markedly from normality, sums of 50 or more observations approximate to normality. For moderately non-normal distributions the approximation is good with as few as 10 to 20 observations” (p. 111). Now since the sums of independent observations approach normality rapidly, so do the means, and the sampling distribution of <em>F</em> is based on means. Thus the sampling distribution of <em>F</em> is only slightly affected, and therefore the critical values when sampling from normal and non-normal distributions will not differ by much. Lack of normality due to skewness also has only a slight effect on power (a few hundredths).”<a href="#fnref3" class="footnote-back">↩︎</a></p></li>
-<li id="fn4"><p>As long as you use the Kruskal-Wallis test to, <em>in fine</em>, compare groups, homoscedasticity is not required. If you wish to compare medians, the Kruskal-Wallis test requires homoscedasticity. See more information about the difference in this <a href="https://influentialpoints.com/Training/Kruskal-Wallis_ANOVA_use_and_misuse.htm" target="_blank">article</a>.<a href="#fnref4" class="footnote-back">↩︎</a></p></li>
+<li id="fn4"><p>As long as you use the Kruskal-Wallis test to, <em>in fine</em>, compare groups, homoscedasticity is not required. If you wish to compare medians, the Kruskal-Wallis test requires homoscedasticity. See more information about the difference in this <a href="https://web.archive.org/web/20251116080925/https://influentialpoints.com/Training/Kruskal-Wallis_ANOVA_use_and_misuse.htm" target="_blank">article</a>.<a href="#fnref4" class="footnote-back">↩︎</a></p></li>
 <li id="fn5"><p>Note that, as discussed in the comments at the end of the article, post-hoc tests can under some circumstances be done directly (without an ANOVA). See the comments or <span class="citation">Hsu (<a href="#ref-hsu1996multiple">1996</a>)</span> for more details.<a href="#fnref5" class="footnote-back">↩︎</a></p></li>
 <li id="fn6"><p>Note that you could in principle apply the Bonferroni correction to all tests. For example, in the example above, with 3 tests and a global desired significance level of <span class="math inline">\(\alpha\)</span> = 0.05, we would only reject a null hypothesis if the <em>p</em>-value is less than <span class="math inline">\(\frac{0.05}{3}\)</span> = 0.0167. This method is, however, known to be quite conservative, leading to a potentially high rate of false negatives.<a href="#fnref6" class="footnote-back">↩︎</a></p></li>
 <li id="fn7"><p>The <em>p</em>-values are adjusted to keep the global significance level to the desired level.<a href="#fnref7" class="footnote-back">↩︎</a></p></li>
